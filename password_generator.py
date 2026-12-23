@@ -1,83 +1,44 @@
 
 """
-CODSOFT PYTHON INTERNSHIP
-TASK 3: PASSWORD GENERATOR
-
-Generates a random password based on the
-length and complexity selected by the user.
+CODSOFT INTERNSHIP - TASK 3
+PASSWORD GENERATOR
 """
 
 import secrets
 import string
 
-print("=" * 45)
-print("             PASSWORD GENERATOR")
-print("=" * 45)
+print("PASSWORD GENERATOR")
 
-try:
-    length = int(input("\nEnter password length (minimum 8): "))
+length = int(input("Enter password length: "))
 
-    if length < 8:
-        print("Error: Password must contain at least 8 characters.")
+print("\nChoose password complexity:")
+print("1. Easy")
+print("2. Medium")
+print("3. Strong")
+
+choice = input("Enter your choice (1-3): ")
+
+if length <= 0:
+    print("Please enter a valid password length.")
+
+else:
+    if choice == "1":
+        characters = string.ascii_lowercase + string.digits
+
+    elif choice == "2":
+        characters = string.ascii_letters + string.digits
+
+    elif choice == "3":
+        characters = string.ascii_letters + string.digits + string.punctuation
+
     else:
-        print("\nSelect Password Strength:")
-        print("1. Easy   - Letters and Numbers")
-        print("2. Medium - Uppercase, Lowercase and Numbers")
-        print("3. Strong - Letters, Numbers and Symbols")
+        print("Invalid choice.")
+        characters = ""
 
-        choice = input("\nEnter your choice (1-3): ").strip()
+    if characters:
+        password = ""
 
-        if choice == "1":
-            groups = [
-                string.ascii_letters,
-                string.digits
-            ]
+        for i in range(length):
+            password += secrets.choice(characters)
 
-        elif choice == "2":
-            groups = [
-                string.ascii_lowercase,
-                string.ascii_uppercase,
-                string.digits
-            ]
-
-        elif choice == "3":
-            groups = [
-                string.ascii_lowercase,
-                string.ascii_uppercase,
-                string.digits,
-                string.punctuation
-            ]
-
-        else:
-            print("Error: Please select a valid option (1-3).")
-            groups = []
-
-        if groups:
-            if length < len(groups):
-                print("Error: Password length is too short.")
-            else:
-                password = [
-                    secrets.choice(group) for group in groups
-                ]
-
-                all_characters = "".join(groups)
-
-                for _ in range(length - len(password)):
-                    password.append(secrets.choice(all_characters))
-
-                secrets.SystemRandom().shuffle(password)
-
-                generated_password = "".join(password)
-
-                print("\n" + "-" * 45)
-                print("       PASSWORD GENERATED SUCCESSFULLY")
-                print("-" * 45)
-                print("Your Password:", generated_password)
-                print("Password Length:", len(generated_password))
-                print("-" * 45)
-
-                print("Keep your password private!")
-
-except ValueError:
-    print("\nError: Please enter a valid number.")
-
+        print("\nGenerated Password:", password)
